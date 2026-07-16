@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pathfinding Visualizer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+
+    header, footer {
+      background-color: #343a40;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    main {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      padding: 1rem;
+      gap: 2rem;
+    }
+
+    .controls {
+      width: 250px;
+      background-color: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .controls h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .controls label,
+    .controls button,
+    .controls select,
+    .controls input[type="range"] {
+      display: block;
+      width: 100%;
+      margin-bottom: 0.8rem;
+    }
+
+    .controls button {
+      background-color: #0d6efd;
+      border: none;
+      color: white;
+      padding: 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .controls button:hover {
+      background-color: #0b5ed7;
+    }
+
+    canvas {
+      border: 2px solid #343a40;
+      background-color: white;
+      border-radius: 6px;
+    }
+
+    #stepCount {
+      font-weight: bold;
+      color: #0d6efd;
+    }
+
+    footer {
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧭 Pathfinding Visualizer</h1>
+  </header>
+
+  <main>
+    <div class="controls">
+      <h2>Controls</h2>
+
+      <label for="algorithm">🔍 Algorithm</label>
+      <select id="algorithm">
+        <option value="bfs">Breadth-First Search</option>
+        <option value="dfs">Depth-First Search</option>
+      </select>
+
+      <button onclick="setMode('start')">🟢 Set Start Point</button>
+      <button onclick="setMode('end')">🔴 Set End Point</button>
+      <button onclick="setMode('wall')">⬛ Add/Remove Walls</button>
+
+      <button onclick="startPathfinding()">▶ Start Pathfinding</button>
+      <button onclick="resetWalls()">🧹 Clear Walls</button>
+      <button onclick="generateRandomMaze()">🧱 Random Maze</button>
+      <button onclick="initGrid()">🔁 Reset Grid</button>
+
+      <label for="speedSlider">⚡ Speed</label>
+      <input type="range" id="speedSlider" min="10" max="200" value="100" />
+
+      <p>🔢 Steps: <span id="stepCount">0</span></p>
+    </div>
+
+    <canvas id="gridCanvas" width="600" height="600"></canvas>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Algorithm Visualizer | Developed by Akula Raju</p>
+  </footer>
+
+  <script src="pathfinding.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sorting Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📊 Sorting Visualizer</h1>
+  </header>
+
+  <main>
+    <section class="control-panel">
+      <div class="form-group">
+        <label for="barCount">Number of Bars</label>
+        <input type="number" id="barCount" min="5" max="200" value="50" />
+        <button onclick="generateArray()">Generate Random</button>
+      </div>
+
+      <div class="form-group">
+        <label for="customInput">Custom Input</label>
+        <input type="text" id="customInput" placeholder="e.g., 34,12,5,78" />
+        <button onclick="loadCustomArray()">Load</button>
+      </div>
+
+      <div class="form-group">
+        <label for="algorithm">Algorithm</label>
+        <select id="algorithm">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+          <option value="quick">Quick Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="heap">Heap Sort</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="speed">Speed</label>
+        <input type="range" id="speed" min="10" max="1000" value="200" />
+      </div>
+
+      <div class="form-group buttons">
+        <button onclick="startSort()">▶ Start</button>
+        <button onclick="pauseSort()">⏸ Pause</button>
+        <button onclick="resumeSort()">⏯ Resume</button>
+        <button onclick="stopSort()">⏹ Stop</button>
+      </div>
+
+      <div class="form-group buttons">
+        <button onclick="startRecording()">🎬 Record</button>
+        <button onclick="stopRecording()">🛑 Stop</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div>🔁 Comparisons: <span id="compCount">0</span></div>
+      <div>🔃 Swaps: <span id="swapCount">0</span></div>
+    </section>
+
+    <canvas id="sortingCanvas" width="900" height="400"></canvas>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Sorting Visualizer | Developed by Akula Raju</p>
+  </footer>
+
+  <script src="sort.js"></script>
+</body>
+</html>
